@@ -1,4 +1,4 @@
-# 🐌 蜗牛 Meme 雷达 · Snail Meme Radar
+[![蜗牛 Meme 雷达 · Snail Meme Radar｜BSC 与 SOL 双链信号筛选、风险复核、首推跟踪 · 点击进入 Telegram 频道](snail-radar.png)](https://t.me/WoniuTuGou)
 
 **给 BNB Smart Chain（BSC）和 Solana（SOL）搭一台自己的链上预警雷达。** 它定时扫描 GMGN 信号和热榜，检查流动性、持仓分布与合约权限，把通过复核的代币发到你的 Telegram。后续涨幅始终对照第一次预警的价格，不把反复上榜当成新机会。
 
