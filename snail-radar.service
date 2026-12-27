@@ -1,0 +1,15 @@
+[Unit]
+Description=Snail Radar Community (preview by default)
+
+[Service]
+WorkingDirectory=%h/snail-radar
+EnvironmentFile=%h/.config/snail-radar/env
+Environment=PATH=%h/snail-radar/node_modules/.bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -IB radar.py --loop
+Restart=on-failure
+RestartSec=900
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
