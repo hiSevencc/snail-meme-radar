@@ -1,14 +1,18 @@
 # 雷达 API：免费只读接入
 
-## 最少接几个？缺了怎么办？
+## 最佳配置与最低配置
 
-按外部服务计，不按接口条数计。两条链共用同一把 GMGN Key。
+按外部服务计，不按接口条数计。两档使用相同的 BSC / SOL 筛选和风控规则。仅做离线自检（`python3 -B test_radar.py`）不需要 API。
 
-| 用途 | 最少服务数 | 本地配置 |
-|---|---:|---|
-| 离线自检，不读实时行情 | 0 | `python3 -B test_radar.py` |
-| BSC + SOL 实时筛选，仅本地预览 | 1 | `GMGN_API_KEY`，不加 `--publish` |
-| 双链筛选并发 Telegram 预警 | 2 | 上述 Key + `TG_BOT_TOKEN` + `TG_CHAT_ID`，确认目标后加 `--publish`。目标 ID 不是第三个 API |
+### 最佳配置：GMGN Free + Telegram Bot API（2 个服务）
+
+适合持续接收预警。先按最低配置验证两链读取，再通过 [BotFather](https://t.me/BotFather) 创建机器人。在服务器本地的 `~/.config/snail-radar/env` 中补填 `TG_BOT_TOKEN` 和数字 `TG_CHAT_ID`。目标 ID 不是第三个 API。确认收件目标后按 [部署清单第 5 步](AGENTS.md) 添加 `--publish` 并重启。只有确认送达的首推才会建立涨幅跟踪基准。
+
+### 最低配置：GMGN Free（1 个服务）
+
+适合首次部署或只看本地评估。两条链共用一把 `GMGN_API_KEY`。在上述文件中只填这一项，Telegram 两项留空，按 [部署清单](AGENTS.md) 启动默认预览，不加 `--publish`。检查日志中的 `bsc rows`、`sol rows` 和 `error`；预览时 `sent` 应为 0。
+
+## 缺少 API 时怎么办？
 
 | 缺少的服务 | 当前可用做法 | 替代范围与限制 |
 |---|---|---|

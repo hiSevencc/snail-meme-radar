@@ -55,13 +55,18 @@
 
 </details>
 
-## 需要哪些 API？
+## API 配置：最佳配置 vs 最低配置
 
-| 用途 | 需要的服务 | 本地配置 |
+**想手机收预警，选最佳配置；只想在本地看筛选结果，选最低配置。** 两档使用相同的双链筛选和风控规则。Telegram 负责通知，不提供额外行情。
+
+| 对比项 | 最佳配置 · 自动预警 | 最低配置 · 本地预览 |
 |---|---|---|
-| 离线自检 | 0 个 | 无需密钥 |
-| 双链扫描、本地预览 | 1 个：[GMGN](https://gmgn.ai/ai) | `GMGN_API_KEY` |
-| 双链扫描并推送 | 2 个：GMGN + [Telegram Bot API](https://core.telegram.org/bots/api) | 再加 `TG_BOT_TOKEN` 和数字 `TG_CHAT_ID`，后者是目标编号 |
+| 外部服务 | 2 个：[GMGN Free](https://gmgn.ai/ai) + [Telegram Bot API](https://core.telegram.org/bots/api) | 1 个：GMGN Free |
+| 需要填写 | `GMGN_API_KEY`、`TG_BOT_TOKEN`、数字 `TG_CHAT_ID` | 只填 `GMGN_API_KEY`，两条链共用 |
+| 能做什么 | 双链筛选、Telegram 首推、基于首推价的涨幅跟踪 | 双链筛选、查看本地评估记录，不发送消息 |
+| 启动方式 | 先预览，确认目标后再加 `--publish` | 默认模式，不加 `--publish` |
+
+只跑离线自检需要 **0 个 API**。两档均可从免费额度起步，无需付费 RPC。详见 [申请步骤与缺少接口时的替代方案](API.md)。
 
 ### 程序具体查什么？
 
